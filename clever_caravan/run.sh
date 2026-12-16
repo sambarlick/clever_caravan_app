@@ -93,12 +93,17 @@ sync_all() {
   fi
 }
 
+# shellcheck source=bridge.sh
+source /bridge.sh
+
 bashio::log.info "Clever Caravan App started."
 bashio::log.info "Update window ${WINDOW_START} for ${WINDOW_HOURS}h. Checking every ${INTERVAL}m."
 mkdir -p "$DEST"
 
 bashio::log.info "Startup sync."
 sync_all
+bridge_prepare || bashio::log.warning "Bridge: could not prepare the SSH key."
+sync_bridge || bashio::log.warning "Bridge: check failed."
 
 while true; do
   sleep "$((INTERVAL * 60))"
@@ -106,4 +111,5 @@ while true; do
     self_update && continue
     sync_all
   fi
+  sync_bridge || bashio::log.warning "Bridge: check failed."
 done

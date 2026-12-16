@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Usage: ./release.sh <integration> [integration...] "changelog line"
+# Use the name waymote_bridge to release the MP135 bridge.
 set -euo pipefail
 
 [ $# -lt 2 ] && { echo "Usage: $0 <integration> [integration...] \"changelog line\""; exit 1; }
@@ -18,6 +19,15 @@ $STASHED && git stash pop
 
 SUMMARY=()
 for name in "${NAMES[@]}"; do
+  if [ "$name" = "waymote_bridge" ]; then
+    src=../clever_caravan_integrations/bridges/waymote_canfd/
+    [ -d "$src" ] || { echo "No bridge at $src"; exit 1; }
+    rsync -a --delete --exclude '__pycache__' --exclude 'tools' "$src" clever_caravan/bridges/waymote/
+    v=$(cat clever_caravan/bridges/waymote/VERSION)
+    echo "$name -> $v"
+    SUMMARY+=("bridge $v")
+    continue
+  fi
   src="$SRC_REPO/clever_caravan_$name/"
   [ -d "$src" ] || { echo "No such integration: $name"; exit 1; }
   rsync -a --delete --exclude '__pycache__' "$src" "clever_caravan/integrations/clever_caravan_$name/"

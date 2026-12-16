@@ -11,6 +11,8 @@ startup: services
 boot: auto
 hassio_api: true
 hassio_role: homeassistant
+services:
+  - mqtt:want
 map:
   - type: homeassistant_config
     read_only: false
@@ -22,6 +24,12 @@ options:
   dashboard: false
   weather: false
   core: false
+  waymote_bridge: false
+  waymote_bridge_host: ""
+  bridge_mqtt_host: ""
+  bridge_mqtt_port: 1883
+  bridge_mqtt_username: ""
+  bridge_mqtt_password: ""
   check_interval_minutes: 5
   update_window_start: "02:00"
   update_window_hours: 2
@@ -34,6 +42,12 @@ schema:
   dashboard: bool
   weather: bool
   core: bool
+  waymote_bridge: bool
+  waymote_bridge_host: str?
+  bridge_mqtt_host: str?
+  bridge_mqtt_port: port
+  bridge_mqtt_username: str?
+  bridge_mqtt_password: password?
   check_interval_minutes: int(1,1440)
   update_window_start: str
   update_window_hours: int(1,24)

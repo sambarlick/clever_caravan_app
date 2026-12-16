@@ -1,0 +1,18 @@
+[Unit]
+Description=Clever Caravan Waymote bridge
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+WorkingDirectory=/opt/clever_caravan_bridge/current
+ExecStart=/usr/bin/python3 -u /opt/clever_caravan_bridge/current/bridge.py
+Environment=PYTHONDONTWRITEBYTECODE=1
+Restart=always
+RestartSec=10
+TimeoutStartSec=45
+WatchdogSec=60
+
+[Install]
+WantedBy=multi-user.target

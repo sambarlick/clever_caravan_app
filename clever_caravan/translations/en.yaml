@@ -20,6 +20,24 @@ configuration:
   core:
     name: "Clever Caravan: Core"
     description: Rig-wide modes such as Hibernation (caravan stowed long-term).
+  waymote_bridge:
+    name: Waymote bridge
+    description: Install the Waymote bridge on the MP135 and keep it up to date.
+  waymote_bridge_host:
+    name: MP135 address
+    description: The MP135's IP address. Give it a DHCP reservation so it does not change.
+  bridge_mqtt_host:
+    name: Bridge MQTT address
+    description: Leave blank when the MQTT broker runs on this Home Assistant.
+  bridge_mqtt_port:
+    name: Bridge MQTT port
+    description: Usually 1883.
+  bridge_mqtt_username:
+    name: Bridge MQTT username
+    description: Leave blank to use the Mosquitto App's own login.
+  bridge_mqtt_password:
+    name: Bridge MQTT password
+    description: Only needed with a username.
   check_interval_minutes:
     name: Check interval (minutes)
     description: How often the App checks for integration changes.

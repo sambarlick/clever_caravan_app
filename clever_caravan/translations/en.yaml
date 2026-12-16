@@ -7,7 +7,10 @@ configuration:
     description: GPS tracking with parked snapshots and Australia-aware geocoding.
   waymote:
     name: "Clever Caravan: Waymote"
-    description: Control and monitoring for the Waymote CAN-bus bridge.
+    description: Control and monitoring for the older Waymote bridge (v3).
+  waymote_fd:
+    name: "Clever Caravan: Waymote FD"
+    description: Control and monitoring for Waymote ECUs and keypads through the new bridge.
   power:
     name: "Clever Caravan: Power"
     description: Battery, solar, inverter and tank monitoring for Victron systems.
